@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -15,7 +16,7 @@
     <link rel="apple-touch-icon" sizes="144x144" href="/public/favicons/apple-icon-144x144.png">
     <link rel="apple-touch-icon" sizes="152x152" href="/public/favicons/apple-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/public/favicons/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="/public/favicons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicons/android-icon-192x192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/public/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="96x96" href="/public/favicons/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/public/favicons/favicon-16x16.png">
@@ -27,16 +28,40 @@
     <link rel="stylesheet" href="https://wowjs.uk/css/libs/animate.css">
 
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        .text-center {text-align: center;}
-        .mb-10 { margin-bottom: 10px; }
-        .mb-20 { margin-bottom: 20px; }
-        p { margin-top: 15px; margin-bottom: 15px }
-        .circle-image {border-radius: 50%;}
-        .avatar {height: 200px; border: 10px solid #e74c3c; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-top: 15px;
+            margin-bottom: 15px
+        }
+
+        .circle-image {
+            border-radius: 50%;
+        }
+
+        .avatar {
+            height: 200px;
+            border: 10px solid #e74c3c;
+        }
 
         .container {
-            max-width: 600px; 
+            max-width: 600px;
             margin: auto;
             margin-top: 50px;
             padding: 0 15px;
@@ -46,53 +71,71 @@
         .circle-text {
             display: inline-block;
         }
+
         .circle-char {
-            position:absolute;
-            transform-origin:0 100%;
+            position: absolute;
+            transform-origin: 0 100%;
             font-weight: 700;
             font-size: 18px;
             margin: 0;
         }
+
         .greet-wrapper {
-           position: relative; top: -22px;;
+            position: relative;
+            top: -22px;
+            ;
         }
-        .link-item { color:blueviolet; display: block; padding: 7px; text-decoration: none; }
-        .intro-video { width: 100%; border-radius: 8px; }
+
+        .link-item {
+            color: blueviolet;
+            padding: 7px 12px;
+            text-decoration: none;
+        }
+
+        .intro-video {
+            width: 100%;
+            border-radius: 8px;
+        }
     </style>
 </head>
+
 <body>
     <div class="text-center container">
 
         <div class="greet-wrapper">
             <div class="circle-text"></div>
         </div>
-        
+
         <div class="mb-20">
-            <img class="avatar circle-image"  id="avatar"
-                onmouseover="hoverLogo(this)"
-                data-wow-duration="1s" src="./public/images/avatar.jpg" alt="Khank's avatar">
+            <img class="avatar circle-image" id="avatar" onmouseover="hoverLogo(this)" data-wow-duration="1s"
+                src="./public/images/avatar.jpg" alt="Khank's avatar">
         </div>
 
         <div class="mb-20">
-            <h2  class="mb-10">Lời đầu tiên</h2>
+            <h2 class="mb-10">Lời đầu tiên</h2>
             <p>Xin gửi đến quý bạn và các vị một lời chúc sức khoẻ và lời chào chân trọng nhất!</p>
+
+            <div class="mb-20">
+                <video class="intro-video" controls playsinline preload="metadata">
+                    <source src="https://assets.sotaychemgio.com/khankintro.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
 
             <h3>Mình là Khánh</h3>
             <p>1 thanh niên nghiêm túc sống hạnh phúc nơi đông đúc Sài thành.</p>
             <p>1 lập trình viên hồn nhiên, thích động viên người khác.</p>
         </div>
 
-        <div class="mb-20">
-            <video class="intro-video" controls playsinline preload="metadata">
-                <source src="https://assets.sotaychemgio.com/khankintro.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
+
 
         <div class="mb-20">
-            <h3  class="mb-10">Công trình nghiên cứu khoa học</h3>
-            <a class="link-item"  href="/note">Nguyễn Khánk's Wiki</a>
-            <!-- <a class="link-item"  href="/docs">Note cũ</a> -->
+            <h3 class="mb-10">Công trình nghiên cứu khoa học</h3>
+            <div>
+                <a class="link-item" href="/docs">Cũ</a>
+                |
+                <a class="link-item" href="/note">Mới</a>
+            </div>
             --------------<br />
             😍
         </div>
@@ -104,7 +147,7 @@
         }
         const avatar = document.getElementById('avatar');
         // animated rotateIn delay-2s
-        avatar.addEventListener('animationend', function() { 
+        avatar.addEventListener('animationend', function () {
             avatar.classList.remove("animated", 'rotateIn');
         })
 
@@ -122,14 +165,14 @@
             el.innerHTML = '';
 
             chars.forEach((ch) => {
-                var  str = `<p class="circle-char" style='height:${radius}px;transform:rotate(${origin}deg);'>${ch}</p>`;
+                var str = `<p class="circle-char" style='height:${radius}px;transform:rotate(${origin}deg);'>${ch}</p>`;
                 el.innerHTML += str;
                 origin += deg;
             });
         }
 
 
-        var info = {  text: CIRLE_TEXT  };
+        var info = { text: CIRLE_TEXT };
         function processText() {
             circularText(info.text, RADIUS);
         }
@@ -148,4 +191,5 @@
         // }, 111)
     </script>
 </body>
+
 </html>
