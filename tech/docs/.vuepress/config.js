@@ -29,6 +29,19 @@ export default defineUserConfig({
             'tools/py-tools',
           ],
         },
+        {
+          text: 'React native',
+          children: [
+            'mobile/links',
+            'mobile/sharing',
+            'mobile/fetch',
+            'mobile/ios-build',
+            'mobile/android-build',
+            'mobile/ios-login',
+            'mobile/google-login',
+            'mobile/ios-iap',
+          ],
+        },
       ],
 
     },
